@@ -19,11 +19,11 @@ This project is a **Spring Boot Inventory Management System API** that provides 
 ## 🚀 Setup & Run Instructions
 
 ### 1️⃣ Clone the Repository
-git clone https://github.com/your-username/inventory-management-system.git
+git clone https://github.com/Abhijit-2003/InventoryApplication.git
 cd inventory-management-system
 
 
-2️⃣ Configure Database
+### 2️⃣ Configure Database
 
 Make sure MySQL Workbench/Server is installed and running locally.
 Create a database named inventory (or it will auto-create because of createDatabaseIfNotExist=true).
@@ -43,49 +43,47 @@ spring.sql.init.mode=always
 spring.sql.init.data-locations=classpath:data.sql
 
 
-➡️ This will automatically load 20 sample product entries from data.sql at application startup.
+## ➡️ This will automatically load 20 sample product entries from data.sql at application startup.
 
-3️⃣ Build the Project
+### 3️⃣ Build the Project
 mvn clean package
 
-4️⃣ Run the Application
+### 4️⃣ Run the Application
 mvn spring-boot:run
 
-➡️ The server will start at: http://localhost:8080
+## ➡️ The server will start at: http://localhost:8080
 
 
 
-📡 API Endpoints
-Product Management
+## 📡 API Endpoints
+### Product Management
 
-Create Product → POST /api/products
+#### Create Product → POST /api/products
 
-Get All Products → GET /api/products
+#### Get All Products → GET /api/products
 
-Get Product by ID → GET /api/products/{id}
+#### Get Product by ID → GET /api/products/{id}
 
-Update Product → PUT /api/products/{id}
+#### Update Product → PUT /api/products/{id}
 
-Delete Product → DELETE /api/products/{id}
+#### Delete Product → DELETE /api/products/{id}
 
-Inventory Logic
+### Inventory Logic
 
-Increase Stock → POST /api/products/{id}/increase?amount=5
+#### Increase Stock → POST /api/products/{id}/increase?amount=5
 
-Decrease Stock → POST /api/products/{id}/decrease?amount=2
+#### Decrease Stock → POST /api/products/{id}/decrease?amount=2
 
-Bonus Feature ✨
+### Bonus Feature ✨
 
-Low Stock Products → GET /api/products/low-stock
+#### Low Stock Products → GET /api/products/low-stock
 
 
-🧪 Running Tests
+## 🧪 Running Tests
 
 We use Spring Boot Test with @SpringBootTest and @Test annotations.
-➡️ No Mockito or external mocking frameworks are used.
 
 Run tests:
-
 mvn test
 
 
@@ -104,7 +102,7 @@ mvn test
 
 
 
-🧰 Postman Collection
+## 🧰 Postman Collection
 
 To test APIs easily, a Postman collection is included in the repo under /postman/Inventory_Management.postman_collection.json.
 
@@ -118,34 +116,34 @@ Select Inventory_Management.postman_collection.json.
 
 Use http://localhost:8080 as the base URL.
 
-➡️ All CRUD and stock management requests are pre-configured.
+### ➡️ All CRUD and stock management requests are pre-configured.
 
-📌 Assumptions & Design Choices
+### 📌 Assumptions & Design Choices
 
-Stock quantity cannot be negative.
+#### Stock quantity cannot be negative.
 
-Low stock threshold defaults to 0 if not provided.
+#### Low stock threshold defaults to 0 if not provided.
 
-Validation is handled using Jakarta Validation (@Valid).
+#### Validation is handled using Jakarta Validation (@Valid).
 
-All exceptions are handled via global exception handler returning a structured JSON response.
+#### All exceptions are handled via global exception handler returning a structured JSON response.
 
-DTOs are used for request/response to decouple API from entity classes.
+#### DTOs are used for request/response to decouple API from entity classes.
 
-MySQL is used for persistence. (Workbench recommended for inspection.)
+#### MySQL is used for persistence. (Workbench recommended for inspection.)
 
-Initial sample data is auto-loaded from data.sql.
-
-
-✅ Example Error Response
-{
-  "timestamp": "2025-09-29T12:34:56.789",
-  "status": 400,
-  "error": "Bad Request",
-  "message": "Insufficient stock. Available: 3, requested: 5"
-}
+#### Initial sample data is auto-loaded from data.sql.
 
 
+#### ✅ Example Error Response
+#### {
+####   "timestamp": "2025-09-29T12:34:56.789",
+####   "status": 400,
+####   "error": "Bad Request",
+####   "message": "Insufficient stock. Available: 3, requested: 5"
+#### } 
 
-👨‍💻 Author
-Developed by Abhijit Ghorpade as a professional Spring Boot project practice.
+
+
+# 👨‍💻 Author
+## Abhijit Ghorpade
